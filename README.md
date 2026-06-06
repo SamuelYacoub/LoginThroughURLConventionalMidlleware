@@ -1,64 +1,44 @@
-\# LoginConventionalMiddleware (ASP.NET Core)
+# LoginConventionalMiddleware (.NET ASP.NET Core)
 
+## Overview
 
+This project implements a custom ASP.NET Core middleware that performs simple login validation inside the HTTP request pipeline¹. It intercepts incoming requests before they reach endpoints and processes only POST requests sent to the root path `/`².
 
-\## Overview  
+The middleware uses low-level request handling through `HttpContext` and manual body parsing instead of model binding³.
 
-This project defines a custom middleware in :contentReference\[oaicite:0]{index=0} that intercepts HTTP requests inside the pipeline¹. It processes only POST requests to `/`, reads raw body data, and validates simple login credentials before passing control further².
+---
 
+## Middleware Purpose
 
+The main purpose is to demonstrate how request pipeline interception works in :contentReference[oaicite:0]{index=0} and how authentication logic can be implemented manually¹.
 
-\---
+It shows:
+- Request interception
+- Body reading
+- Key-value parsing
+- Conditional authentication logic
 
+---
 
+## Authentication Rules
 
-\## Core Behavior  
+The middleware validates credentials against fixed values:
 
-The middleware checks request method and path, then reads request body using a stream reader³. The input is parsed using query-style parsing into key-value pairs⁴. It validates:
+- Email: `admin@example.com`
+- Password: `admin1234`
 
+Validation outcomes follow strict conditions:
 
+1. Correct credentials → HTTP 200 OK (Successful login)¹  
+2. Wrong email or password → HTTP 400 (Invalid login)²  
+3. Missing fields → HTTP 400 with specific error message³  
 
-\- email = admin@example.com  
+---
 
-\- password = admin1234  
+## Request Processing Flow
 
-
-
-If valid → HTTP 200 response. Otherwise → HTTP 400 with error messages¹².
-
-
-
-\---
-
-
-
-\## Processing Flow  
-
-1\. Intercept request via `InvokeAsync(HttpContext)`¹  
-
-2\. Check POST method and route `/`²  
-
-3\. Read request body via `StreamReader`³  
-
-4\. Parse body using `QueryHelpers.ParseQuery`⁴  
-
-5\. Validate credentials using conditional checks²  
-
-6\. Write response and stop pipeline using `return`¹  
-
-
-
-\---
-
-
-
-\## Extension Registration  
-
-Middleware is registered using an extension method over :contentReference\[oaicite:1]{index=1} pattern⁵:
-
-
+### 1. Request Filtering
+Only POST requests are processed:
 
 ```csharp
-
-app.UseLoginConventionalMiddleware();
-
+if (context.Request.Method == "POST")
