@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "LoginConventionalMiddlware/1.0.0": {
+        "runtime": {
+          "LoginConventionalMiddlware.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LoginConventionalMiddlware/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
